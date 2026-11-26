@@ -1,0 +1,13 @@
+vendor_id,vendor_name,country,contracted_lead_time_days,min_order_qty,payment_terms_days,quality_rating,reported_on_time_pct,category_focus,avg_actual_lead_time_2024,avg_actual_lead_time_2025,contract_start
+V01,Aarav Electricals Pvt Ltd,India,10,50,45,4.3,94,Home Care,10.5,10.8,2019-04-01
+V02,Sunrise Appliances Co.,India,14,50,30,4.0,92,Personal Care,14.7,15.1,2020-04-01
+V03,Shenzhen Brightway Electronics,China,40,100,60,4.2,95,Kitchen,42.0,52.6,2021-04-01
+V04,Kaveri Home Tech,India,12,60,45,4.4,96,Kitchen,12.6,13.0,2022-04-01
+V05,Himalaya Cooling Systems,India,9,40,30,4.1,93,Cooling,9.5,9.7,2019-04-01
+V06,Guangdong Hengda Appliances,China,42,100,60,3.9,90,Home Care,44.1,52.5,2020-04-01
+V07,PureFlow Aquatech,India,14,40,45,4.1,94,Water,14.7,15.1,2021-04-01
+V08,Orbit Kitchenware,India,11,60,30,4.2,95,Kitchen,11.6,11.9,2022-04-01
+V09,Vikram Heating Solutions,India,10,50,45,4.3,96,Heating,10.5,10.8,2019-04-01
+V10,Zenith Personal Care,India,12,60,30,4.0,93,Personal Care,12.6,13.0,2020-04-01
+V11,Tokai Precision Co.,Japan,28,30,60,4.7,97,Home Care,29.4,30.2,2021-04-01
+V12,Lotus Motors & Fans,India,8,80,30,4.4,96,Cooling,8.4,8.6,2022-04-01

@@ -1,0 +1,304 @@
+customer_id,customer_name,segment,city,state,region,credit_days,credit_limit_inr,onboarding_date,is_active
+C0001,Banerjee Home Appliances,Regional Retailer,Kochi,Kerala,South,15,500000,2021-05-27,Y
+C0002,Mysuru Value Bazaar,Modern Trade,Mysuru,Karnataka,South,45,2200000,2022-11-29,Y
+C0003,Mehta Traders,Regional Retailer,Guwahati,Assam,East,15,500000,2022-10-27,Y
+C0004,Das Home Appliances,Regional Retailer,Patna,Bihar,East,15,400000,2021-04-29,Y
+C0005,Sharma Electronics,Regional Retailer,Delhi,Delhi,North,15,500000,2021-09-04,Y
+C0006,Iyer & Sons Distributors,Distributor,Indore,Madhya Pradesh,West,30,500000,2021-06-24,Y
+C0007,Mehta Home Appliances,Regional Retailer,Kochi,Kerala,South,15,200000,2021-03-15,Y
+C0008,Reddy Home Appliances,Regional Retailer,Hyderabad,Telangana,South,15,100000,2023-03-13,Y
+C0009,Das Electronics,Regional Retailer,Bhubaneswar,Odisha,East,15,100000,2025-04-04,Y
+C0010,Verma Electronics,Regional Retailer,Indore,Madhya Pradesh,West,15,600000,2023-04-17,Y
+C0011,Mehta & Sons Distributors,Distributor,Bangalore,Karnataka,South,30,3000000,2021-02-04,Y
+C0012,ShopNest Marketplace,E-commerce Marketplace,Bangalore,Karnataka,National,15,700000,2021-06-16,Y
+C0013,Singh Traders,Regional Retailer,Coimbatore,Tamil Nadu,South,15,600000,2023-03-17,Y
+C0014,Desai Electronics,Regional Retailer,Hyderabad,Telangana,South,15,300000,2023-01-08,Y
+C0015,Bengaluru Mega Mart,Modern Trade,Bengaluru,Karnataka,South,45,4300000,2022-05-15,Y
+C0016,Noida Value Bazaar,Modern Trade,Noida,Uttar Pradesh,North,45,900000,2022-04-17,Y
+C0017,Verma Electronics,Regional Retailer,Guwahati,Assam,East,15,200000,2021-08-09,Y
+C0018,BazaarKart,E-commerce Marketplace,Bengaluru,Karnataka,National,15,400000,2021-08-29,Y
+C0019,Iyer & Sons Distributors,Distributor,Kochi,Kerala,South,30,5300000,2025-05-31,Y
+C0020,Patel Traders,Regional Retailer,Dehradun,Uttarakhand,North,15,800000,2022-02-09,Y
+C0021,Kulkarni & Sons Distributors,Distributor,Ranchi,Jharkhand,East,30,1300000,2021-08-12,Y
+C0022,Mehta Electronics,Regional Retailer,Mysuru,Karnataka,South,15,900000,2023-09-01,Y
+C0023,Khanna Home Needs,Regional Retailer,Siliguri,West Bengal,East,15,900000,2022-08-08,Y
+C0024,Gurugram Hypermart,Modern Trade,Gurgaon,Haryana,North,45,5300000,2021-09-11,Y
+C0025,Patel & Sons Distributors,Distributor,Ludhiana,Punjab,North,30,1200000,2022-11-20,N
+C0026,Gupta & Sons Distributors,Distributor,Ranchi,Jharkhand,East,30,4600000,2021-09-29,Y
+C0027,Ahmedabad Hypermart,Modern Trade,Ahmedabad,Gujarat,West,45,1000000,2023-01-05,Y
+C0028,Chopra Home Appliances,Regional Retailer,Jaipur,Rajasthan,North,15,700000,2023-09-01,Y
+C0029,Shah Electronics,Regional Retailer,Bengaluru,Karnataka,South,15,900000,2023-04-13,Y
+C0030,Siliguri Super Stores,Modern Trade,Siliguri,West Bengal,East,45,4300000,2021-10-31,Y
+C0031,Gupta & Sons Distributors,Distributor,Bhubaneswar,Odisha,East,30,3800000,2022-07-17,Y
+C0032,Surat Value Bazaar,Modern Trade,Surat,Gujarat,West,45,4300000,2023-03-13,Y
+C0033,Ghosh Home Needs,Regional Retailer,Ranchi,Jharkhand,East,15,800000,2021-07-29,Y
+C0034,Rao Home Needs,Regional Retailer,Nashik,Maharashtra,West,15,600000,2023-02-22,Y
+C0035,Ghosh Home Needs,Regional Retailer,Patna,Bihar,East,15,600000,2022-10-15,Y
+C0036,Joshi Traders,Regional Retailer,Noida,Uttar Pradesh,North,15,400000,2022-12-07,N
+C0037,Das & Sons Distributors,Distributor,Ranchi,Jharkhand,East,30,2400000,2022-02-18,Y
+C0038,Siliguri Mega Mart,Modern Trade,Siliguri,West Bengal,East,45,1600000,2021-08-17,Y
+C0039,Khanna & Sons Distributors,Distributor,Mumbai,Maharashtra,West,30,3600000,2021-01-31,Y
+C0040,Joshi Home Appliances,Regional Retailer,Pune,Maharashtra,West,15,500000,2021-12-29,Y
+C0041,Reddy & Sons Distributors,Distributor,Chandigarh,Chandigarh,North,30,4700000,2021-12-17,Y
+C0042,Mehta Electronics,Regional Retailer,Surat,Gujarat,West,15,400000,2021-09-03,Y
+C0043,Verma Traders,Regional Retailer,Mumbai,Maharashtra,West,15,500000,2022-11-23,Y
+C0044,Ghosh Traders,Regional Retailer,Siliguri,West Bengal,East,15,200000,2022-12-27,Y
+C0045,Khanna Traders,Regional Retailer,Coimbatore,Tamil Nadu,South,15,500000,2021-06-13,Y
+C0046,Ghosh Home Appliances,Regional Retailer,Nagpur,Maharashtra,West,15,400000,2025-05-09,Y
+C0047,Chopra Electronics,Regional Retailer,Siliguri,West Bengal,East,15,300000,2022-03-17,Y
+C0048,Agarwal Home Appliances,Regional Retailer,Mysuru,Karnataka,South,15,100000,2021-06-04,Y
+C0049,Iyer Electronics,Regional Retailer,Mysuru,Karnataka,South,15,500000,2021-04-19,Y
+C0050,Sharma Traders,Regional Retailer,Vadodara,Gujarat,West,15,300000,2022-07-01,Y
+C0051,Nair Traders,Regional Retailer,Lucknow,Uttar Pradesh,North,15,100000,2021-06-13,Y
+C0052,Das Home Needs,Regional Retailer,Coimbatore,Tamil Nadu,South,15,200000,2023-08-14,Y
+C0053,Sharma & Sons Distributors,Distributor,Guwahati,Assam,East,30,2100000,2025-04-18,Y
+C0054,Iyer Electronics,Regional Retailer,Nagpur,Maharashtra,West,15,400000,2023-07-24,Y
+C0055,Banerjee Traders,Regional Retailer,Dehradun,Uttarakhand,North,15,600000,2023-02-06,Y
+C0056,Nair Electronics,Regional Retailer,Lucknow,Uttar Pradesh,North,15,300000,2023-07-17,Y
+C0057,Bose Electronics,Regional Retailer,Ludhiana,Punjab,North,15,600000,2023-08-29,Y
+C0058,Shah Traders,Regional Retailer,Mysuru,Karnataka,South,15,700000,2022-04-09,Y
+C0059,Das & Sons Distributors,Distributor,Bengaluru,Karnataka,South,30,4300000,2021-01-06,Y
+C0060,Kulkarni & Sons Distributors,Distributor,Vadodara,Gujarat,West,30,2100000,2022-05-24,Y
+C0061,Agarwal & Sons Distributors,Distributor,Vijayawada,Andhra Pradesh,South,30,5900000,2021-09-19,Y
+C0062,Khanna Traders,Regional Retailer,Mysuru,Karnataka,South,15,100000,2025-03-25,Y
+C0063,Reddy Traders,Regional Retailer,Visakhapatnam,Andhra Pradesh,South,15,100000,2022-09-18,Y
+C0064,Bose & Sons Distributors,Distributor,Hyderabad,Telangana,South,30,3200000,2022-07-08,N
+C0065,Iyer Home Needs,Regional Retailer,Patna,Bihar,East,15,400000,2025-08-28,Y
+C0066,Desai Traders,Regional Retailer,Ranchi,Jharkhand,East,15,600000,2023-03-04,Y
+C0067,Gupta Home Appliances,Regional Retailer,Ludhiana,Punjab,North,15,600000,2022-07-25,Y
+C0068,Das Electronics,Regional Retailer,Siliguri,West Bengal,East,15,700000,2021-10-02,Y
+C0069,Pillai Home Appliances,Regional Retailer,Noida,Uttar Pradesh,North,15,300000,2023-01-21,N
+C0070,Reddy Electronics,Regional Retailer,Lucknow,Uttar Pradesh,North,15,500000,2022-01-08,Y
+C0071,Bengaluru Hypermart,Modern Trade,Bangalore,Karnataka,South,45,2400000,2023-01-22,Y
+C0072,Bhubaneswar Value Bazaar,Modern Trade,Bhubaneswar,Odisha,East,45,2300000,2021-11-05,Y
+C0073,Mehta Electronics,Regional Retailer,Siliguri,West Bengal,East,15,200000,2021-01-02,Y
+C0074,Bose Electronics,Regional Retailer,Ranchi,Jharkhand,East,15,400000,2022-01-04,Y
+C0075,Banerjee Electronics,Regional Retailer,Visakhapatnam,Andhra Pradesh,South,15,300000,2025-07-19,Y
+C0076,Banerjee Traders,Regional Retailer,Siliguri,West Bengal,East,15,400000,2022-11-05,Y
+C0077,Mehta Traders,Regional Retailer,Lucknow,Uttar Pradesh,North,15,200000,2021-10-06,Y
+C0078,Singh Home Appliances,Regional Retailer,Surat,Gujarat,West,15,100000,2022-11-25,Y
+C0079,Reddy Home Needs,Regional Retailer,Indore,Madhya Pradesh,West,15,800000,2021-02-16,Y
+C0080,Banerjee Home Appliances,Regional Retailer,Ahmedabad,Gujarat,West,15,300000,2025-05-24,Y
+C0081,Shah Electronics,Regional Retailer,Siliguri,West Bengal,East,15,100000,2022-09-02,Y
+C0082,Verma Home Needs,Regional Retailer,Guwahati,Assam,East,15,100000,2023-07-17,Y
+C0083,Bose & Sons Distributors,Distributor,Ahmedabad,Gujarat,West,30,1900000,2025-04-08,Y
+C0084,Mehta Electronics,Regional Retailer,Chandigarh,Chandigarh,North,15,200000,2023-07-03,Y
+C0085,Patel Electronics,Regional Retailer,Vijayawada,Andhra Pradesh,South,15,400000,2022-03-01,Y
+C0086,Pillai Electronics,Regional Retailer,Ahmedabad,Gujarat,West,15,900000,2022-06-16,Y
+C0087,Shah Electronics,Regional Retailer,Delhi,Delhi,North,15,700000,2022-01-09,Y
+C0088,Desai Electronics,Regional Retailer,Bhubaneswar,Odisha,East,15,800000,2021-06-20,Y
+C0089,Sharma Home Needs,Regional Retailer,Mumbai,Maharashtra,West,15,300000,2022-04-18,Y
+C0090,Gupta Home Needs,Regional Retailer,Indore,Madhya Pradesh,West,15,300000,2023-07-25,Y
+C0091,Banerjee & Sons Distributors,Distributor,Gurgaon,Haryana,North,30,2000000,2023-01-03,Y
+C0092,Khanna Electronics,Regional Retailer,Siliguri,West Bengal,East,15,900000,2021-10-18,Y
+C0093,Rao Home Appliances,Regional Retailer,Mysuru,Karnataka,South,15,900000,2022-02-28,Y
+C0094,Rao & Sons Distributors,Distributor,Pune,Maharashtra,West,30,4400000,2021-12-18,Y
+C0095,Iyer & Sons Distributors,Distributor,Kolkata,West Bengal,East,30,5700000,2021-01-25,Y
+C0096,Ahmedabad Value Bazaar,Modern Trade,Ahmedabad,Gujarat,West,45,1400000,2023-09-14,Y
+C0097,Chopra Home Appliances,Regional Retailer,Noida,Uttar Pradesh,North,15,300000,2021-03-31,Y
+C0098,Singh Home Appliances,Regional Retailer,Ahmedabad,Gujarat,West,15,600000,2021-12-04,Y
+C0099,Banerjee Traders,Regional Retailer,Jaipur,Rajasthan,North,15,400000,2023-07-22,Y
+C0100,Ranchi Mega Mart,Modern Trade,Ranchi,Jharkhand,East,45,5400000,2021-06-13,Y
+C0101,Nair & Sons Distributors,Distributor,Vijayawada,Andhra Pradesh,South,30,5000000,2022-06-09,Y
+C0102,Khanna Traders,Regional Retailer,Siliguri,West Bengal,East,15,800000,2023-08-31,Y
+C0103,Nair Home Needs,Regional Retailer,Kolkata,West Bengal,East,15,700000,2022-01-06,Y
+C0104,Naidu Home Needs,Regional Retailer,Surat,Gujarat,West,15,900000,2023-07-27,Y
+C0105,Shah Electronics,Regional Retailer,Coimbatore,Tamil Nadu,South,15,200000,2021-12-21,Y
+C0106,Das Traders,Regional Retailer,Dehradun,Uttarakhand,North,15,700000,2022-02-04,Y
+C0107,Bose Electronics,Regional Retailer,Vijayawada,Andhra Pradesh,South,15,800000,2023-03-11,Y
+C0108,Gupta & Sons Distributors,Distributor,Jaipur,Rajasthan,North,30,400000,2022-02-16,Y
+C0109,Rao Electronics,Regional Retailer,Ludhiana,Punjab,North,15,400000,2023-09-09,Y
+C0110,Gupta Home Appliances,Regional Retailer,Visakhapatnam,Andhra Pradesh,South,15,100000,2025-04-22,Y
+C0111,Lucknow Hypermart,Modern Trade,Lucknow,Uttar Pradesh,North,45,1500000,2021-02-24,Y
+C0112,Sharma Home Needs,Regional Retailer,Siliguri,West Bengal,East,15,500000,2023-03-22,Y
+C0113,Banerjee Home Needs,Regional Retailer,Guwahati,Assam,East,15,700000,2023-03-03,Y
+C0114,Joshi Home Needs,Regional Retailer,Kochi,Kerala,South,15,800000,2023-03-03,Y
+C0115,Agarwal & Sons Distributors,Distributor,Jaipur,Rajasthan,North,30,1500000,2022-01-22,N
+C0116,Khanna Home Appliances,Regional Retailer,Lucknow,Uttar Pradesh,North,15,500000,2021-10-28,Y
+C0117,Das Home Needs,Regional Retailer,Mumbai,Maharashtra,West,15,700000,2022-07-17,Y
+C0118,Lucknow Hypermart,Modern Trade,Lucknow,Uttar Pradesh,North,45,1000000,2022-09-07,Y
+C0119,Chopra Electronics,Regional Retailer,Pune,Maharashtra,West,15,100000,2023-05-05,Y
+C0120,Iyer Traders,Regional Retailer,Kolkata,West Bengal,East,15,300000,2022-09-02,N
+C0121,Pillai Home Appliances,Regional Retailer,Kolkata,West Bengal,East,15,800000,2023-02-08,Y
+C0122,Pillai Traders,Regional Retailer,Vadodara,Gujarat,West,15,400000,2022-01-06,Y
+C0123,Gupta Home Appliances,Regional Retailer,Guwahati,Assam,East,15,600000,2021-11-13,Y
+C0124,Iyer Electronics,Regional Retailer,Nagpur,Maharashtra,West,15,700000,2021-12-03,Y
+C0125,Chopra Traders,Regional Retailer,Ranchi,Jharkhand,East,15,200000,2022-05-26,Y
+C0126,Menon Traders,Regional Retailer,Pune,Maharashtra,West,15,900000,2023-05-09,Y
+C0127,Mehta Electronics,Regional Retailer,Delhi,Delhi,North,15,900000,2022-11-27,N
+C0128,Shah Home Appliances,Regional Retailer,Guwahati,Assam,East,15,900000,2022-09-20,Y
+C0129,Desai Traders,Regional Retailer,Bhubaneswar,Odisha,East,15,100000,2021-06-22,Y
+C0130,Kulkarni Electronics,Regional Retailer,Ludhiana,Punjab,North,15,200000,2021-06-16,Y
+C0131,Shah Home Appliances,Regional Retailer,Jaipur,Rajasthan,North,15,500000,2022-05-25,Y
+C0132,Pune Super Stores,Modern Trade,Pune,Maharashtra,West,45,600000,2021-05-21,Y
+C0133,Kolkata Hypermart,Modern Trade,Kolkata,West Bengal,East,45,3800000,2022-03-28,Y
+C0134,Khanna Home Needs,Regional Retailer,Siliguri,West Bengal,East,15,900000,2021-10-30,N
+C0135,Banerjee & Sons Distributors,Distributor,Ranchi,Jharkhand,East,30,1800000,2022-03-27,Y
+C0136,Kochi Hypermart,Modern Trade,Kochi,Kerala,South,45,1700000,2022-01-18,Y
+C0137,Malhotra Traders,Regional Retailer,Delhi,Delhi,North,15,100000,2023-03-12,Y
+C0138,Patel Home Appliances,Regional Retailer,Dehradun,Uttarakhand,North,15,800000,2023-04-29,Y
+C0139,Shah Home Needs,Regional Retailer,Chennai,Tamil Nadu,South,15,200000,2022-10-02,Y
+C0140,UrbanCart Online,E-commerce Marketplace,Bengaluru,Karnataka,National,15,4200000,2021-05-21,Y
+C0141,Das Home Needs,Regional Retailer,Mumbai,Maharashtra,West,15,800000,2022-10-21,Y
+C0142,Singh & Sons Distributors,Distributor,Jaipur,Rajasthan,North,30,4400000,2021-02-25,Y
+C0143,Shah Home Needs,Regional Retailer,Bengaluru,Karnataka,South,15,700000,2023-02-26,Y
+C0144,Mehta & Sons Distributors,Distributor,Nashik,Maharashtra,West,30,4200000,2021-08-03,Y
+C0145,Nair Home Appliances,Regional Retailer,Nagpur,Maharashtra,West,15,400000,2021-03-03,Y
+C0146,Shah Electronics,Regional Retailer,Delhi,Delhi,North,15,500000,2021-03-13,Y
+C0147,Kulkarni Home Appliances,Regional Retailer,Delhi,Delhi,North,15,600000,2022-11-04,Y
+C0148,Chopra Home Appliances,Regional Retailer,Siliguri,West Bengal,East,15,800000,2021-05-04,Y
+C0149,Verma Home Appliances,Regional Retailer,Nagpur,Maharashtra,West,15,800000,2021-03-08,Y
+C0150,Shah Electronics,Regional Retailer,Surat,Gujarat,West,15,100000,2021-02-21,Y
+C0151,Kulkarni Traders,Regional Retailer,Ahmedabad,Gujarat,West,15,600000,2021-12-11,Y
+C0152,Joshi Home Needs,Regional Retailer,Nashik,Maharashtra,West,15,800000,2022-03-26,Y
+C0153,Patel & Sons Distributors,Distributor,Visakhapatnam,Andhra Pradesh,South,30,2200000,2023-01-17,Y
+C0154,Iyer & Sons Distributors,Distributor,Vadodara,Gujarat,West,30,5200000,2021-10-18,Y
+C0155,Rao Electronics,Regional Retailer,Bengaluru,Karnataka,South,15,900000,2022-03-19,Y
+C0156,Nair & Sons Distributors,Distributor,Indore,Madhya Pradesh,West,30,3500000,2021-05-10,Y
+C0157,Nair Electronics,Regional Retailer,Nashik,Maharashtra,West,15,500000,2021-08-07,Y
+C0158,Pillai Traders,Regional Retailer,Chennai,Tamil Nadu,South,15,200000,2023-09-27,N
+C0159,Bose Home Needs,Regional Retailer,Vadodara,Gujarat,West,15,100000,2023-04-24,Y
+C0160,Naidu Home Needs,Regional Retailer,Ranchi,Jharkhand,East,15,300000,2022-03-31,Y
+C0161,Rao & Sons Distributors,Distributor,Surat,Gujarat,West,30,3000000,2021-09-23,Y
+C0162,Bose Home Needs,Regional Retailer,Mysuru,Karnataka,South,15,900000,2023-01-08,Y
+C0163,Rao & Sons Distributors,Distributor,Kochi,Kerala,South,30,2400000,2021-06-19,Y
+C0164,Nair & Sons Distributors,Distributor,Chennai,Tamil Nadu,South,30,3200000,2021-06-08,Y
+C0165,Iyer Electronics,Regional Retailer,Chandigarh,Chandigarh,North,15,500000,2023-01-15,Y
+C0166,Desai & Sons Distributors,Distributor,Pune,Maharashtra,West,30,200000,2025-02-02,Y
+C0167,Kulkarni & Sons Distributors,Distributor,Kolkata,West Bengal,East,30,5900000,2023-01-21,Y
+C0168,Lucknow Mega Mart,Modern Trade,Lucknow,Uttar Pradesh,North,45,900000,2022-10-22,Y
+C0169,Pillai Electronics,Regional Retailer,Bhubaneswar,Odisha,East,15,800000,2021-03-13,Y
+C0170,Bose Electronics,Regional Retailer,Guwahati,Assam,East,15,600000,2021-09-06,Y
+C0171,Agarwal Traders,Regional Retailer,Surat,Gujarat,West,15,900000,2021-09-10,Y
+C0172,Sharma & Sons Distributors,Distributor,Patna,Bihar,East,30,3000000,2022-09-09,N
+C0173,Hyderabad Hypermart,Modern Trade,Hyderabad,Telangana,South,45,3200000,2023-09-22,Y
+C0174,Pillai & Sons Distributors,Distributor,Bhubaneswar,Odisha,East,30,1800000,2021-07-20,Y
+C0175,Chopra Traders,Regional Retailer,Pune,Maharashtra,West,15,500000,2022-02-01,Y
+C0176,Vijayawada Hypermart,Modern Trade,Vijayawada,Andhra Pradesh,South,45,4000000,2023-06-07,Y
+C0177,Kochi Super Stores,Modern Trade,Kochi,Kerala,South,45,2600000,2022-05-09,Y
+C0178,Singh Electronics,Regional Retailer,Kolkata,West Bengal,East,15,800000,2021-06-21,Y
+C0179,Agarwal Home Appliances,Regional Retailer,Surat,Gujarat,West,15,200000,2022-05-09,Y
+C0180,Iyer Home Needs,Regional Retailer,Pune,Maharashtra,West,15,600000,2023-08-03,Y
+C0181,Reddy Home Needs,Regional Retailer,Siliguri,West Bengal,East,15,800000,2025-08-23,Y
+C0182,Iyer Traders,Regional Retailer,Hyderabad,Telangana,South,15,600000,2022-08-12,Y
+C0183,Jaipur Hypermart,Modern Trade,Jaipur,Rajasthan,North,45,2800000,2023-08-30,Y
+C0184,Mehta Electronics,Regional Retailer,Vadodara,Gujarat,West,15,500000,2022-02-16,Y
+C0185,Desai Home Appliances,Regional Retailer,Ahmedabad,Gujarat,West,15,600000,2021-03-31,Y
+C0186,Khanna & Sons Distributors,Distributor,Noida,Uttar Pradesh,North,30,1400000,2023-03-23,Y
+C0187,Singh & Sons Distributors,Distributor,Ahmedabad,Gujarat,West,30,300000,2023-07-02,Y
+C0188,Nashik Hypermart,Modern Trade,Nashik,Maharashtra,West,45,4900000,2022-05-19,Y
+C0189,Singh Home Appliances,Regional Retailer,Dehradun,Uttarakhand,North,15,400000,2025-05-23,Y
+C0190,Nair Electronics,Regional Retailer,Nashik,Maharashtra,West,15,100000,2023-07-09,Y
+C0191,Rao Home Appliances,Regional Retailer,Guwahati,Assam,East,15,700000,2021-06-19,Y
+C0192,Pillai Electronics,Regional Retailer,Patna,Bihar,East,15,600000,2022-07-06,Y
+C0193,Verma & Sons Distributors,Distributor,Indore,Madhya Pradesh,West,30,4700000,2023-03-30,Y
+C0194,Nair Home Appliances,Regional Retailer,Ludhiana,Punjab,North,15,900000,2022-06-14,Y
+C0195,Agarwal & Sons Distributors,Distributor,Nashik,Maharashtra,West,30,2800000,2022-02-09,Y
+C0196,Khanna Home Appliances,Regional Retailer,Siliguri,West Bengal,East,15,700000,2025-02-23,Y
+C0197,Das Home Needs,Regional Retailer,Chandigarh,Chandigarh,North,15,700000,2022-06-18,Y
+C0198,Sharma & Sons Distributors,Distributor,Ahmedabad,Gujarat,West,30,5800000,2021-05-15,Y
+C0199,Chopra Home Appliances,Regional Retailer,Nashik,Maharashtra,West,15,200000,2022-07-04,N
+C0200,Jaipur Value Bazaar,Modern Trade,Jaipur,Rajasthan,North,45,1200000,2022-02-03,Y
+C0201,Naidu Traders,Regional Retailer,Kolkata,West Bengal,East,15,100000,2021-06-12,Y
+C0202,Reddy Traders,Regional Retailer,Hyderabad,Telangana,South,15,100000,2023-03-30,Y
+C0203,Pillai Traders,Regional Retailer,Jaipur,Rajasthan,North,15,200000,2022-05-10,Y
+C0204,Nair Traders,Regional Retailer,Nagpur,Maharashtra,West,15,400000,2022-03-04,Y
+C0205,Kulkarni Traders,Regional Retailer,Coimbatore,Tamil Nadu,South,15,800000,2023-02-05,Y
+C0206,Chennai Super Stores,Modern Trade,Chennai,Tamil Nadu,South,45,4700000,2021-04-23,Y
+C0207,Iyer Home Needs,Regional Retailer,Chennai,Tamil Nadu,South,15,600000,2021-12-04,Y
+C0208,Mehta Electronics,Regional Retailer,Visakhapatnam,Andhra Pradesh,South,15,300000,2025-08-13,Y
+C0209,Khanna & Sons Distributors,Distributor,Ranchi,Jharkhand,East,30,3800000,2021-10-28,Y
+C0210,Ghosh Traders,Regional Retailer,Chennai,Tamil Nadu,South,15,400000,2021-10-17,Y
+C0211,Rao Electronics,Regional Retailer,Surat,Gujarat,West,15,600000,2021-05-06,Y
+C0212,Chennai Value Bazaar,Modern Trade,Chennai,Tamil Nadu,South,45,3400000,2021-07-31,Y
+C0213,Banerjee Electronics,Regional Retailer,Visakhapatnam,Andhra Pradesh,South,15,500000,2023-08-05,Y
+C0214,Iyer Electronics,Regional Retailer,Mumbai,Maharashtra,West,15,300000,2022-02-10,Y
+C0215,Nair Traders,Regional Retailer,Kolkata,West Bengal,East,15,700000,2021-04-21,Y
+C0216,Agarwal & Sons Distributors,Distributor,Dehradun,Uttarakhand,North,30,1900000,2021-05-12,Y
+C0217,Ghosh Home Appliances,Regional Retailer,Pune,Maharashtra,West,15,200000,2022-08-30,Y
+C0218,Menon Traders,Regional Retailer,Surat,Gujarat,West,15,400000,2022-08-23,Y
+C0219,Noida Mega Mart,Modern Trade,Noida,Uttar Pradesh,North,45,5200000,2022-05-28,Y
+C0220,Banerjee Home Needs,Regional Retailer,Pune,Maharashtra,West,15,200000,2022-01-19,Y
+C0221,Bose Traders,Regional Retailer,Vadodara,Gujarat,West,15,700000,2021-01-12,Y
+C0222,Ghosh Home Needs,Regional Retailer,Gurgaon,Haryana,North,15,200000,2021-11-08,Y
+C0223,Kulkarni Home Needs,Regional Retailer,Vadodara,Gujarat,West,15,600000,2021-11-11,Y
+C0224,Chopra Home Appliances,Regional Retailer,Coimbatore,Tamil Nadu,South,15,700000,2025-04-29,Y
+C0225,Chopra Traders,Regional Retailer,Ahmedabad,Gujarat,West,15,300000,2025-07-05,Y
+C0226,Reddy Traders,Regional Retailer,Kochi,Kerala,South,15,900000,2021-05-02,Y
+C0227,Sharma Traders,Regional Retailer,Ranchi,Jharkhand,East,15,200000,2025-07-30,Y
+C0228,Guwahati Mega Mart,Modern Trade,Guwahati,Assam,East,45,3000000,2022-01-24,Y
+C0229,Mumbai Hypermart,Modern Trade,Mumbai,Maharashtra,West,45,5500000,2023-08-22,Y
+C0230,Ghosh Electronics,Regional Retailer,Jaipur,Rajasthan,North,15,200000,2021-06-06,Y
+C0231,Bose Electronics,Regional Retailer,Guwahati,Assam,East,15,800000,2021-04-28,Y
+C0232,Guwahati Value Bazaar,Modern Trade,Guwahati,Assam,East,45,4400000,2022-04-13,Y
+C0233,MegaMart Online,E-commerce Marketplace,Bengaluru,Karnataka,National,15,1400000,2021-06-01,Y
+C0234,Das Home Needs,Regional Retailer,Chennai,Tamil Nadu,South,15,400000,2022-08-26,Y
+C0235,Desai Traders,Regional Retailer,Gurugram,Haryana,North,15,500000,2021-02-28,Y
+C0236,Shah & Sons Distributors,Distributor,Noida,Uttar Pradesh,North,30,1700000,2022-07-05,Y
+C0237,Desai Home Needs,Regional Retailer,Delhi,Delhi,North,15,900000,2023-07-10,Y
+C0238,Rao Electronics,Regional Retailer,Visakhapatnam,Andhra Pradesh,South,15,800000,2023-04-19,Y
+C0239,Indore Super Stores,Modern Trade,Indore,Madhya Pradesh,West,45,1000000,2021-04-06,Y
+C0240,Sharma & Sons Distributors,Distributor,Dehradun,Uttarakhand,North,30,4500000,2023-03-19,Y
+C0241,Desai Home Appliances,Regional Retailer,Bhubaneswar,Odisha,East,15,400000,2022-06-22,Y
+C0242,Nair Electronics,Regional Retailer,Hyderabad,Telangana,South,15,100000,2021-03-12,Y
+C0243,Joshi Home Needs,Regional Retailer,Lucknow,Uttar Pradesh,North,15,400000,2023-02-16,Y
+C0244,Banerjee Home Needs,Regional Retailer,Delhi,Delhi,North,15,500000,2022-04-06,Y
+C0245,Sharma & Sons Distributors,Distributor,Dehradun,Uttarakhand,North,30,5000000,2022-04-22,Y
+C0246,Shah Electronics,Regional Retailer,Ranchi,Jharkhand,East,15,500000,2022-09-10,Y
+C0247,Das & Sons Distributors,Distributor,Kolkata,West Bengal,East,30,1000000,2021-06-10,Y
+C0248,Ghosh Home Needs,Regional Retailer,Pune,Maharashtra,West,15,500000,2022-11-18,Y
+C0249,Shah Traders,Regional Retailer,Vadodara,Gujarat,West,15,600000,2023-05-04,Y
+C0250,Mehta & Sons Distributors,Distributor,Patna,Bihar,East,30,5200000,2021-06-27,Y
+C0251,Shah & Sons Distributors,Distributor,Bangalore,Karnataka,South,30,3700000,2021-03-20,Y
+C0252,Bose Home Appliances,Regional Retailer,Bhubaneswar,Odisha,East,15,700000,2021-07-14,Y
+C0253,Pune Mega Mart,Modern Trade,Pune,Maharashtra,West,45,2100000,2021-03-08,Y
+C0254,Chopra & Sons Distributors,Distributor,Vadodara,Gujarat,West,30,3800000,2021-09-15,Y
+C0255,Sharma & Sons Distributors,Distributor,Kochi,Kerala,South,30,5700000,2022-11-15,Y
+C0256,Naidu Traders,Regional Retailer,Hyderabad,Telangana,South,15,500000,2023-06-09,Y
+C0257,Ghosh & Sons Distributors,Distributor,Nashik,Maharashtra,West,30,3000000,2021-03-24,Y
+C0258,Banerjee Home Appliances,Regional Retailer,Nagpur,Maharashtra,West,15,400000,2021-12-25,Y
+C0259,Naidu Traders,Regional Retailer,Noida,Uttar Pradesh,North,15,600000,2023-09-06,Y
+C0260,Gupta Home Appliances,Regional Retailer,Gurugram,Haryana,North,15,300000,2021-11-11,Y
+C0261,Hyderabad Mega Mart,Modern Trade,Hyderabad,Telangana,South,45,800000,2023-04-23,Y
+C0262,Patel Electronics,Regional Retailer,Patna,Bihar,East,15,500000,2021-10-17,N
+C0263,Chopra & Sons Distributors,Distributor,Pune,Maharashtra,West,30,300000,2021-11-11,Y
+C0264,Naidu Home Appliances,Regional Retailer,Hyderabad,Telangana,South,15,700000,2022-01-01,N
+C0265,Guwahati Value Bazaar,Modern Trade,Guwahati,Assam,East,45,1500000,2021-10-11,Y
+C0266,Bose & Sons Distributors,Distributor,Nashik,Maharashtra,West,30,2400000,2021-04-14,Y
+C0267,HomeHub E-Store,E-commerce Marketplace,Bangalore,Karnataka,National,15,3400000,2023-04-16,Y
+C0268,Sharma Home Needs,Regional Retailer,Siliguri,West Bengal,East,15,700000,2022-03-24,Y
+C0269,Das Traders,Regional Retailer,Hyderabad,Telangana,South,15,100000,2022-09-03,Y
+C0270,Hyderabad Super Stores,Modern Trade,Hyderabad,Telangana,South,45,700000,2021-07-17,Y
+C0271,Desai Traders,Regional Retailer,Noida,Uttar Pradesh,North,15,700000,2021-08-26,Y
+C0272,Nair Electronics,Regional Retailer,Hyderabad,Telangana,South,15,700000,2023-03-09,Y
+C0273,Nair & Sons Distributors,Distributor,Hyderabad,Telangana,South,30,400000,2025-08-25,Y
+C0274,Pillai Traders,Regional Retailer,Delhi,Delhi,North,15,300000,2023-05-10,Y
+C0275,Nair & Sons Distributors,Distributor,Delhi,Delhi,North,30,5700000,2023-06-15,Y
+C0276,Mehta & Sons Distributors,Distributor,Dehradun,Uttarakhand,North,30,300000,2022-04-18,Y
+C0277,Iyer & Sons Distributors,Distributor,Noida,Uttar Pradesh,North,30,3500000,2025-08-30,Y
+C0278,Iyer Electronics,Regional Retailer,Lucknow,Uttar Pradesh,North,15,200000,2021-03-28,Y
+C0279,Menon Home Needs,Regional Retailer,Kolkata,West Bengal,East,15,700000,2021-01-12,Y
+C0280,Pillai Electronics,Regional Retailer,Chandigarh,Chandigarh,North,15,900000,2023-09-17,Y
+C0281,Shah & Sons Distributors,Distributor,Gurgaon,Haryana,North,30,4600000,2023-05-12,Y
+C0282,Desai Electronics,Regional Retailer,Hyderabad,Telangana,South,15,400000,2021-03-26,Y
+C0283,Chopra & Sons Distributors,Distributor,Siliguri,West Bengal,East,30,5500000,2022-05-11,Y
+C0284,Singh Home Appliances,Regional Retailer,Coimbatore,Tamil Nadu,South,15,400000,2021-12-08,Y
+C0285,Lucknow Mega Mart,Modern Trade,Lucknow,Uttar Pradesh,North,45,4700000,2022-11-22,Y
+C0286,Agarwal & Sons Distributors,Distributor,Dehradun,Uttarakhand,North,30,5600000,2021-03-13,N
+C0287,Naidu Home Appliances,Regional Retailer,Mumbai,Maharashtra,West,15,300000,2022-03-17,Y
+C0288,Ludhiana Value Bazaar,Modern Trade,Ludhiana,Punjab,North,45,2300000,2022-05-12,Y
+C0289,Agarwal Traders,Regional Retailer,Siliguri,West Bengal,East,15,400000,2022-03-31,Y
+C0290,DealDukaan,E-commerce Marketplace,Bangalore,Karnataka,National,15,3900000,2023-06-05,Y
+C0291,Visakhapatnam Super Stores,Modern Trade,Visakhapatnam,Andhra Pradesh,South,45,2100000,2021-01-15,Y
+C0292,Gurugram Value Bazaar,Modern Trade,Gurugram,Haryana,North,45,1900000,2023-04-26,Y
+C0293,QuickBuy India,E-commerce Marketplace,Bangalore,Karnataka,National,15,5300000,2023-06-14,Y
+C0294,Nair Home Appliances,Regional Retailer,Siliguri,West Bengal,East,15,600000,2022-09-09,Y
+C0295,Desai Electronics,Regional Retailer,Jaipur,Rajasthan,North,15,300000,2021-03-09,Y
+C0296,Visakhapatnam Mega Mart,Modern Trade,Visakhapatnam,Andhra Pradesh,South,45,2700000,2022-11-20,Y
+C0297,Joshi Home Needs,Regional Retailer,Ludhiana,Punjab,North,15,600000,2022-11-02,Y
+C0298,Shah Home Needs,Regional Retailer,Mysuru,Karnataka,South,15,100000,2023-09-12,Y
+C0299,Chopra Home Appliances,Regional Retailer,Siliguri,West Bengal,East,15,300000,2023-02-13,Y
+C0300,Nexa Commerce,E-commerce Marketplace,Bangalore,Karnataka,National,15,1100000,2023-08-12,Y
+C0301,Verma & Sons Distributors,Distributor,Indore,Madhya Pradesh,West,30,4700000,2024-06-01,Y
+C0302,Pillai Electronics (Pvt Ltd),Regional Retailer,Ahmedabad,Gujarat,West,15,900000,2024-06-01,Y
+C0303,Rao Home Appliances,Regional Retailer,Guwahati,Assam,East,15,700000,2024-06-01,Y
