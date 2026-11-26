@@ -4,3 +4,5 @@ venv/
 .env
 .ipynb_checkpoints/
 .vscode/
+.python-version
+test.py
