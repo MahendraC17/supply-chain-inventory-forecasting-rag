@@ -379,6 +379,30 @@ def main():
             else:
                 print(f"{name}.{column}: No valid dates")
 
+    # --------------------------------------------------
+    # Normalising product categories
+    # --------------------------------------------------
+
+    original_category = products["category"].copy()
+
+    category_values_before = original_category.nunique()
+
+    products["category"] = (
+        products["category"]
+        .str.strip()
+        .str.lower()
+        .str.replace(r"\s+", "_", regex=True))
+
+    category_values_after = products["category"].nunique()
+
+    category_rows_normalised = (
+        original_category.notna() &
+        original_category.ne(products["category"])).sum()
+
+    print("\nProduct category normalisation completed.")
+    print(f"Categories before: {category_values_before}")
+    print(f"Categories after: {category_values_after}")
+    print(f"Rows normalised: {category_rows_normalised}")
 
     # --------------------------------------------------
     # Post-cleaning validation
@@ -521,7 +545,8 @@ def main():
         ["Sales", "Remaining unmatched warehouse IDs", unmatched_sales_warehouse_ids],
         ["Inventory", "Remaining unmatched product IDs", unmatched_inventory_product_ids],
         ["Inventory", "Remaining unmatched warehouse IDs", unmatched_inventory_warehouse_ids],
-        ["Products", "Remaining unmatched vendor IDs", unmatched_vendor_ids]
+        ["Products", "Remaining unmatched vendor IDs", unmatched_vendor_ids],
+        ["Products", "Category rows normalised", category_rows_normalised],
     ], columns=["Dataset", "Operation", "Records"])
 
 

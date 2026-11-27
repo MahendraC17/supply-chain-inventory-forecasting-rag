@@ -1,41 +1,41 @@
 product_id,product_name,category,brand,vendor_id,unit_cost_inr,mrp_inr,weight_kg,warranty_months,return_class,launch_date,discontinue_date,lifecycle_status
-P001,Table Fan 400mm,Cooling,AeroBreeze,V12,780,1329,2.9,24,Standard,2023-02-01,,Active
-P002,Pedestal Fan 400mm,Cooling,AeroBreeze,V12,1250,2119,0.7,24,Standard,2023-08-01,,Active
+P001,Table Fan 400mm,cooling,AeroBreeze,V12,780,1329,2.9,24,Standard,2023-02-01,,Active
+P002,Pedestal Fan 400mm,cooling,AeroBreeze,V12,1250,2119,0.7,24,Standard,2023-08-01,,Active
 P003,Ceiling Fan 1200mm Energy-Saver,cooling,AeroBreeze,V12,1900,3319,1.3,24,Standard,2023-06-01,,Active
-P004,Tower Fan 40-inch,Cooling,AeroBreeze,V05,2600,4679,2.3,24,Standard,2023-05-01,,Active
-P005,Air Cooler 30L,Cooling,AeroBreeze,V05,4200,7139,18.7,12,Bulky,2023-02-01,,Active
-P006,Air Cooler 50L,Cooling,AeroBreeze,V05,6400,10879,17.8,12,Bulky,2023-04-01,,Active
-P007,Room Heater Fan 2000W,Heating,ThermoCozy,V09,1500,2619,2.1,12,Standard,2023-04-01,,Active
-P008,Oil Filled Radiator 13-Fin,Heating,ThermoCozy,V09,4100,6969,13.4,24,Bulky,2023-08-01,,Active
-P009,Instant Water Geyser 3L,Heating,ThermoCozy,V09,2300,3909,0.5,24,Standard,2023-03-01,,Active
-P010,Storage Water Geyser 15L,Heating,ThermoCozy,V09,5200,8579,11.9,60,Bulky,2023-07-01,,Active
-P011,Immersion Rod 1500W,Heating,ThermoCozy,V09,330,62,2.6,6,Standard,2023-04-01,,Active
-P012,Mixer Grinder 500W 3 Jar,Kitchen ,ChefMate,V04,1700,2979,0.7,24,Standard,2023-07-01,,Active
-P013,Mixer Grinder 750W 4 Jar,Kitchen,ChefMate,V04,2400,4199,1.5,24,Standard,2023-05-01,,Active
-P014,Air Fryer 4L Digital,Kitchen,ChefMate,V03,3000,5399,1.6,12,Standard,2023-01-01,,Active
-P015,Air Fryer 6L Dual Basket,Kitchen,ChefMate,V03,4600,7819,0.8,12,Standard,2025-10-13,,New
-P016,Induction Cooktop 2000W,Kitchen,ChefMate,V03,1800,3149,2.7,12,Standard,2023-03-01,,Active
-P017,Electric Kettle 1.5L,Kitchen,ChefMate,V08,650,1239,2.1,12,Standard,2023-03-01,,Active
-P018,Sandwich Toaster 4-Slice,Kitchen,ChefMate,V08,900,1709,1.0,12,Standard,2023-04-01,,Active
-P019,Rice Cooker 1.8L,Kitchen,ChefMate,V08,1500,2619,0.6,12,Standard,2023-06-01,,Active
-P020,Hand Blender 400W,Kitchen,ChefMate,V04,700,1329,2.3,12,Standard,2023-05-01,,Active
-P021,OTG Oven 20L,Kitchen,ChefMate,V08,3400,5779,1.1,12,Standard,2023-02-01,,Active
-P022,Coffee Maker Drip 6-Cup,Kitchen,ChefMate,V03,2200,3959,1.8,12,Standard,2023-06-01,,Active
-P023,Food Processor 600W,Kitchen,ChefMate,V04,3800,6649,1.8,24,Standard,2023-05-01,,Active
-P024,Steam Iron 1400W,HOME CARE,HomeSpark,V01,900,1709,2.3,24,Standard,2023-01-01,,Active
-P025,Dry Iron 1000W,Home Care,HomeSpark,V01,450,859,1.6,12,Standard,2023-03-01,2025-09-30,Discontinued
-P026,Handheld Vacuum Cleaner,Home Care,HomeSpark,V06,1900,3419,0.4,12,Standard,2023-07-01,,Active
-P027,Vacuum Cleaner Wet & Dry 20L,Home Care,HomeSpark,V06,4300,7309,12.3,12,Bulky,2023-02-01,,Active
-P028,Robot Vacuum Cleaner,Home Care,HomeSpark,V11,11500,18399,2.6,12,Standard,2025-11-24,,New
-P029,Air Purifier Compact,Home Care,HomeSpark,V11,4800,8159,1.0,12,Standard,2023-08-01,,Active
-P030,Air Purifier Large,Home Care,HomeSpark,V11,9800,15679,17.4,12,Bulky,2023-01-01,,Active
-P031,RO Water Purifier 7L,Water,AquaPure,V07,7600,12919,17.8,12,Bulky,2023-06-01,,Active
-P032,UV Water Purifier 6L,Water,AquaPure,V07,5400,9179,2.1,12,Standard,2023-05-01,,Active
-P033,Gravity Water Purifier 20L,Water,AquaPure,V07,1300,2339,2.7,12,Standard,2023-06-01,2025-10-31,Discontinued
-P034,RO Membrane Cartridge,Water,AquaPure,V07,650,1239,7.4,6,Hygiene-sensitive,2023-06-01,,Active
-P035,Sediment & Carbon Filter Set,Water,AquaPure,V07,480,909,7.3,6,Hygiene-sensitive,2023-02-01,,Active
-P036,Hair Dryer 1800W,Personal Care,StyleEdge,V10,700,1329,2.6,12,Standard,2023-05-01,,Active
-P037,Hair Straightener Ceramic,Personal Care,StyleEdge,V02,800,1519,2.7,12,Standard,2023-05-01,,Active
-P038,Beard Trimmer Cordless,Personal Care,StyleEdge,V10,600,1199,12.2,12,Hygiene-sensitive,2023-05-01,,Active
-P039,Electric Shaver Rotary,Personal Care,StyleEdge,V10,1100,2089,17.1,12,Hygiene-sensitive,2023-08-01,,Active
-P040,Foot Massager,Personal Care,StyleEdge,V02,3200,5759,2.9,12,Standard,2026-01-12,,New
+P004,Tower Fan 40-inch,cooling,AeroBreeze,V05,2600,4679,2.3,24,Standard,2023-05-01,,Active
+P005,Air Cooler 30L,cooling,AeroBreeze,V05,4200,7139,18.7,12,Bulky,2023-02-01,,Active
+P006,Air Cooler 50L,cooling,AeroBreeze,V05,6400,10879,17.8,12,Bulky,2023-04-01,,Active
+P007,Room Heater Fan 2000W,heating,ThermoCozy,V09,1500,2619,2.1,12,Standard,2023-04-01,,Active
+P008,Oil Filled Radiator 13-Fin,heating,ThermoCozy,V09,4100,6969,13.4,24,Bulky,2023-08-01,,Active
+P009,Instant Water Geyser 3L,heating,ThermoCozy,V09,2300,3909,0.5,24,Standard,2023-03-01,,Active
+P010,Storage Water Geyser 15L,heating,ThermoCozy,V09,5200,8579,11.9,60,Bulky,2023-07-01,,Active
+P011,Immersion Rod 1500W,heating,ThermoCozy,V09,330,62,2.6,6,Standard,2023-04-01,,Active
+P012,Mixer Grinder 500W 3 Jar,kitchen,ChefMate,V04,1700,2979,0.7,24,Standard,2023-07-01,,Active
+P013,Mixer Grinder 750W 4 Jar,kitchen,ChefMate,V04,2400,4199,1.5,24,Standard,2023-05-01,,Active
+P014,Air Fryer 4L Digital,kitchen,ChefMate,V03,3000,5399,1.6,12,Standard,2023-01-01,,Active
+P015,Air Fryer 6L Dual Basket,kitchen,ChefMate,V03,4600,7819,0.8,12,Standard,2025-10-13,,New
+P016,Induction Cooktop 2000W,kitchen,ChefMate,V03,1800,3149,2.7,12,Standard,2023-03-01,,Active
+P017,Electric Kettle 1.5L,kitchen,ChefMate,V08,650,1239,2.1,12,Standard,2023-03-01,,Active
+P018,Sandwich Toaster 4-Slice,kitchen,ChefMate,V08,900,1709,1.0,12,Standard,2023-04-01,,Active
+P019,Rice Cooker 1.8L,kitchen,ChefMate,V08,1500,2619,0.6,12,Standard,2023-06-01,,Active
+P020,Hand Blender 400W,kitchen,ChefMate,V04,700,1329,2.3,12,Standard,2023-05-01,,Active
+P021,OTG Oven 20L,kitchen,ChefMate,V08,3400,5779,1.1,12,Standard,2023-02-01,,Active
+P022,Coffee Maker Drip 6-Cup,kitchen,ChefMate,V03,2200,3959,1.8,12,Standard,2023-06-01,,Active
+P023,Food Processor 600W,kitchen,ChefMate,V04,3800,6649,1.8,24,Standard,2023-05-01,,Active
+P024,Steam Iron 1400W,home_care,HomeSpark,V01,900,1709,2.3,24,Standard,2023-01-01,,Active
+P025,Dry Iron 1000W,home_care,HomeSpark,V01,450,859,1.6,12,Standard,2023-03-01,2025-09-30,Discontinued
+P026,Handheld Vacuum Cleaner,home_care,HomeSpark,V06,1900,3419,0.4,12,Standard,2023-07-01,,Active
+P027,Vacuum Cleaner Wet & Dry 20L,home_care,HomeSpark,V06,4300,7309,12.3,12,Bulky,2023-02-01,,Active
+P028,Robot Vacuum Cleaner,home_care,HomeSpark,V11,11500,18399,2.6,12,Standard,2025-11-24,,New
+P029,Air Purifier Compact,home_care,HomeSpark,V11,4800,8159,1.0,12,Standard,2023-08-01,,Active
+P030,Air Purifier Large,home_care,HomeSpark,V11,9800,15679,17.4,12,Bulky,2023-01-01,,Active
+P031,RO Water Purifier 7L,water,AquaPure,V07,7600,12919,17.8,12,Bulky,2023-06-01,,Active
+P032,UV Water Purifier 6L,water,AquaPure,V07,5400,9179,2.1,12,Standard,2023-05-01,,Active
+P033,Gravity Water Purifier 20L,water,AquaPure,V07,1300,2339,2.7,12,Standard,2023-06-01,2025-10-31,Discontinued
+P034,RO Membrane Cartridge,water,AquaPure,V07,650,1239,7.4,6,Hygiene-sensitive,2023-06-01,,Active
+P035,Sediment & Carbon Filter Set,water,AquaPure,V07,480,909,7.3,6,Hygiene-sensitive,2023-02-01,,Active
+P036,Hair Dryer 1800W,personal_care,StyleEdge,V10,700,1329,2.6,12,Standard,2023-05-01,,Active
+P037,Hair Straightener Ceramic,personal_care,StyleEdge,V02,800,1519,2.7,12,Standard,2023-05-01,,Active
+P038,Beard Trimmer Cordless,personal_care,StyleEdge,V10,600,1199,12.2,12,Hygiene-sensitive,2023-05-01,,Active
+P039,Electric Shaver Rotary,personal_care,StyleEdge,V10,1100,2089,17.1,12,Hygiene-sensitive,2023-08-01,,Active
+P040,Foot Massager,personal_care,StyleEdge,V02,3200,5759,2.9,12,Standard,2026-01-12,,New
