@@ -1,0 +1,14 @@
+Dataset,Operation,Records
+Sales,Duplicate records removed,687
+Inventory,Duplicate records removed,30
+Sales,Test records removed,31
+Sales,Warehouse IDs inferred,457
+Sales,Warehouse IDs still missing,0
+Products,Brand values imputed,2
+Inventory,Negative inventory records flagged,12
+Sales,Remaining unmatched product IDs,0
+Sales,Remaining unmatched customer IDs,0
+Sales,Remaining unmatched warehouse IDs,0
+Inventory,Remaining unmatched product IDs,0
+Inventory,Remaining unmatched warehouse IDs,0
+Products,Remaining unmatched vendor IDs,0
