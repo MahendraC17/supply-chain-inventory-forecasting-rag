@@ -1,0 +1,24 @@
+{
+    "training_cutoff": "2025-12-28",
+    "training_start": "2024-01-01",
+    "training_end": "2025-12-22",
+    "training_records": 3844,
+    "product_count": 39,
+    "feature_count": 93,
+    "target": "target_units",
+    "model": "XGBoost",
+    "model_parameters": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 3,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1,
+        "reg_alpha": 0,
+        "objective": "reg:squarederror",
+        "eval_metric": "rmse",
+        "tree_method": "hist",
+        "random_state": 42
+    }
+}
