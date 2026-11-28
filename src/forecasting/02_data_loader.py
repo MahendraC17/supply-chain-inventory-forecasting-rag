@@ -1,16 +1,15 @@
-
 """
-Load forecasting datasets from PostgreSQL into Pandas DataFrames.
+Load imp forecasting datasets from pgsql into Pandas
 """
 
 import importlib
 import pandas as pd
 from src.db.database import create_database_engine
-sql_loader = importlib.import_module( "src.forecasting.01_sql_loader")
+sql_loader = importlib.import_module("src.forecasting.01_sql_loader")
 
 
 def load_forecasting_data():
-    """Execute forecasting queries and return their results as dataf"""
+    """Executing registered queries and return their results"""
 
     engine = create_database_engine()
 
@@ -27,7 +26,7 @@ def load_forecasting_data():
 
                 forecasting_data[dataset_name] = dataframe
 
-                print(f"Loaded {dataset_name}: " f"{len(dataframe)} rows")
+                print(f"Loaded {dataset_name}: {len(dataframe)} rows")
 
         return forecasting_data
 
@@ -36,18 +35,17 @@ def load_forecasting_data():
 
 
 def main():
-    """Load and view forecasting dataset"""
+    """Loading and display forecasting dataset info"""
 
     forecasting_data = load_forecasting_data()
 
-    print("\nForecasting Data Validation")
+    print("\nForecasting Data Overview")
 
     for dataset_name, dataframe in forecasting_data.items():
 
         print(f"\nDataset: {dataset_name}")
         print(f"Rows: {len(dataframe)}")
         print(f"Columns: {list(dataframe.columns)}")
-
 
 if __name__ == "__main__":
     main()

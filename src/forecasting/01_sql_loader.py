@@ -1,50 +1,36 @@
 """
-Centralised SQL queries storage for the forecasting pipeline 
+SQL retrieves data and audit information
 """
 
-# Historical weekly sales aggregated by SKU
-WEEKLY_SALES_QUERY = """
-SELECT *
-FROM cleaned.vw_weekly_sku_sales;
-"""
+# Historical demand
+WEEKLY_SALES_QUERY = """SELECT * FROM cleaned.vw_weekly_sku_sales;"""
 
-# Historical demand with product lifecycle information
-FORECASTING_HISTORY_QUERY = """
-SELECT *
-FROM cleaned.vw_forecasting_history;
-"""
+FORECASTING_HISTORY_QUERY = """SELECT * FROM cleaned.vw_forecasting_history;"""
 
-# Historical forecasting features
-FORECAST_FEATURES_QUERY = """
-SELECT *
-FROM cleaned.vw_forecast_features;
-"""
+FORECAST_FEATURES_QUERY = """SELECT * FROM cleaned.vw_forecast_features;"""
 
-# Future forecasting calendar, including product lifecycle
-# and promotional information
-FUTURE_FORECAST_CALENDAR_QUERY = """
-SELECT *
-FROM cleaned.vw_future_forecast_calendar;
-"""
+# Future forecasting info
+FUTURE_FORECAST_CALENDAR_QUERY = """SELECT * FROM cleaned.vw_future_forecast_calendar;"""
 
-# Historical forecast origins for rolling-origin backtesting
-BACKTEST_ORIGINS_QUERY = """
-SELECT *
-FROM cleaned.vw_backtest_origins;
-"""
+# Product clumns
+PRODUCT_FEATURES_QUERY = """SELECT product_id, category, brand, vendor_id, unit_cost_inr, mrp_inr, weight_kg FROM cleaned.products;"""
 
+# Backtesting configs
+BACKTEST_ORIGINS_QUERY = """SELECT * FROM cleaned.vw_backtest_origins;"""
 
-# Central registry of queries
+# Central registry
 FORECASTING_QUERIES = {
     "weekly_sales": WEEKLY_SALES_QUERY,
     "forecasting_history": FORECASTING_HISTORY_QUERY,
     "forecast_features": FORECAST_FEATURES_QUERY,
-    "backtest_origins": BACKTEST_ORIGINS_QUERY,
-    "future_forecast_calendar": FUTURE_FORECAST_CALENDAR_QUERY}
+    "future_forecast_calendar": FUTURE_FORECAST_CALENDAR_QUERY,
+    "product_features": PRODUCT_FEATURES_QUERY,
+    "backtest_origins": BACKTEST_ORIGINS_QUERY}
 
 
+# Query retrieval
 def get_query(query_name):
-    """Return a SQL query using its registered name."""
+    """Return a registered SQL query by its name."""
 
     if query_name not in FORECASTING_QUERIES:
         raise ValueError(f"Unknown forecasting query: {query_name}")
