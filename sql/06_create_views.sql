@@ -34,15 +34,23 @@ CREATE OR REPLACE VIEW cleaned.vw_weekly_sku_sales AS
            FROM cleaned.inventory
           GROUP BY inventory.snapshot_date, inventory.product_id
         ), promotion_dates AS (
-         SELECT DISTINCT sales.order_date AS promo_date
-           FROM cleaned.sales
-          WHERE (sales.promo_flag = 1)
-        ), weekly_promotions AS (
-         SELECT (date_trunc('week'::text, (promotion_dates.promo_date)::timestamp with time zone))::date AS week_start,
-            count(*) AS promo_days
-           FROM promotion_dates
-          GROUP BY ((date_trunc('week'::text, (promotion_dates.promo_date)::timestamp with time zone))::date)
-        )
+            SELECT DISTINCT
+                sales.product_id,
+                sales.order_date AS promo_date
+            FROM cleaned.sales
+            WHERE sales.promo_flag = 1
+        ),
+
+            weekly_promotions AS (
+                SELECT
+                    date_trunc('week', promo_date)::date AS week_start,
+                    product_id,
+                    COUNT(*) AS promo_days
+                FROM promotion_dates
+                GROUP BY
+                    date_trunc('week', promo_date)::date,
+                    product_id
+            )
  SELECT sw.week_start,
     sw.product_id,
     COALESCE(s.shipped_units, (0)::numeric) AS shipped_units,
@@ -52,7 +60,7 @@ CREATE OR REPLACE VIEW cleaned.vw_weekly_sku_sales AS
    FROM (((sku_weeks sw
      LEFT JOIN weekly_sales s ON (((sw.week_start = s.week_start) AND (sw.product_id = s.product_id))))
      LEFT JOIN weekly_inventory i ON (((sw.week_start = i.week_start) AND (sw.product_id = i.product_id))))
-     LEFT JOIN weekly_promotions p ON ((sw.week_start = p.week_start)));
+     LEFT JOIN weekly_promotions p ON ((sw.week_start = p.week_start)) AND ((sw.product_id = p.product_id)));
 
 
 
