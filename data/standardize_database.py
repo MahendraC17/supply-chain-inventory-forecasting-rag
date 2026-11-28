@@ -1,6 +1,7 @@
 from sqlalchemy import text
 from db.database import create_database_engine
 
+# This is redundant, have moved this standisation to sql stored pros
 
 def standardize_data_types(connection):
     # Converting columns to their required data types
