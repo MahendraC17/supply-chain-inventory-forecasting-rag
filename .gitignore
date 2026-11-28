@@ -6,3 +6,4 @@ venv/
 .vscode/
 .python-version
 test.py
+sql/database_schema.sql
