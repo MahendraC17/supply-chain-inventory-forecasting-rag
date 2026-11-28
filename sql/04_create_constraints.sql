@@ -128,4 +128,112 @@ BEGIN
         REFERENCES cleaned.warehouses(warehouse_id);
     END IF;
 
+        -- FORECAST OUTPUT CONSTRAINTS
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'pk_forecast_output'
+        AND conrelid = 'cleaned.forecast_output'::regclass
+    ) THEN
+        ALTER TABLE cleaned.forecast_output
+        ADD CONSTRAINT pk_forecast_output
+        PRIMARY KEY (product_id, week_start);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'fk_forecast_product'
+        AND conrelid = 'cleaned.forecast_output'::regclass
+    ) THEN
+        ALTER TABLE cleaned.forecast_output
+        ADD CONSTRAINT fk_forecast_product
+        FOREIGN KEY (product_id)
+        REFERENCES cleaned.products(product_id);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_forecast_units'
+        AND conrelid = 'cleaned.forecast_output'::regclass
+    ) THEN
+        ALTER TABLE cleaned.forecast_output
+        ADD CONSTRAINT chk_forecast_units
+        CHECK (forecast_units >= 0);
+    END IF;
+
+
+    -- REORDER RECOMMENDATION CONSTRAINTS
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'pk_reorder_recommendation'
+        AND conrelid = 'cleaned.reorder_recommendation'::regclass
+    ) THEN
+        ALTER TABLE cleaned.reorder_recommendation
+        ADD CONSTRAINT pk_reorder_recommendation
+        PRIMARY KEY (product_id, warehouse_id, snapshot_date);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'fk_recommendation_product'
+        AND conrelid = 'cleaned.reorder_recommendation'::regclass
+    ) THEN
+        ALTER TABLE cleaned.reorder_recommendation
+        ADD CONSTRAINT fk_recommendation_product
+        FOREIGN KEY (product_id)
+        REFERENCES cleaned.products(product_id);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'fk_recommendation_warehouse'
+        AND conrelid = 'cleaned.reorder_recommendation'::regclass
+    ) THEN
+        ALTER TABLE cleaned.reorder_recommendation
+        ADD CONSTRAINT fk_recommendation_warehouse
+        FOREIGN KEY (warehouse_id)
+        REFERENCES cleaned.warehouses(warehouse_id);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_safety_stock'
+        AND conrelid = 'cleaned.reorder_recommendation'::regclass
+    ) THEN
+        ALTER TABLE cleaned.reorder_recommendation
+        ADD CONSTRAINT chk_safety_stock
+        CHECK (safety_stock >= 0);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_reorder_point'
+        AND conrelid = 'cleaned.reorder_recommendation'::regclass
+    ) THEN
+        ALTER TABLE cleaned.reorder_recommendation
+        ADD CONSTRAINT chk_reorder_point
+        CHECK (reorder_point >= 0);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_order_up_to_level'
+        AND conrelid = 'cleaned.reorder_recommendation'::regclass
+    ) THEN
+        ALTER TABLE cleaned.reorder_recommendation
+        ADD CONSTRAINT chk_order_up_to_level
+        CHECK (order_up_to_level >= 0);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_recommended_order_qty'
+        AND conrelid = 'cleaned.reorder_recommendation'::regclass
+    ) THEN
+        ALTER TABLE cleaned.reorder_recommendation
+        ADD CONSTRAINT chk_recommended_order_qty
+        CHECK (recommended_order_qty >= 0);
+    END IF;
+
 END $$;

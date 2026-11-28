@@ -86,3 +86,28 @@ CREATE TABLE IF NOT EXISTS cleaned.warehouses (
     holding_cost_pct_annual numeric(5,2),
     operating_since date
 );
+
+CREATE TABLE IF NOT EXISTS cleaned.forecast_output (
+    product_id TEXT NOT NULL,
+    week_start DATE NOT NULL,
+    forecast_units NUMERIC(14, 6) NOT NULL,
+    generated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cleaned.reorder_recommendation (
+    product_id TEXT NOT NULL,
+    warehouse_id TEXT NOT NULL,
+    snapshot_date DATE NOT NULL,
+
+    safety_stock NUMERIC(12, 2) NOT NULL,
+    reorder_point NUMERIC(12, 2) NOT NULL,
+    order_up_to_level NUMERIC(12, 2) NOT NULL,
+
+    current_stock NUMERIC(12, 2) NOT NULL,
+    incoming_stock NUMERIC(12, 2) NOT NULL,
+    recommended_order_qty NUMERIC(12, 2) NOT NULL,
+
+    reason_code TEXT NOT NULL,
+
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

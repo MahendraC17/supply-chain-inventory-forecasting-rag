@@ -21,3 +21,12 @@ ON cleaned.inventory(warehouse_id);
 
 CREATE INDEX IF NOT EXISTS idx_products_vendor_id
 ON cleaned.products(vendor_id);
+
+CREATE INDEX IF NOT EXISTS idx_forecast_output_week
+    ON cleaned.forecast_output (week_start);
+
+CREATE INDEX IF NOT EXISTS idx_reorder_recommendation_warehouse
+    ON cleaned.reorder_recommendation (warehouse_id);
+
+CREATE INDEX IF NOT EXISTS idx_reorder_recommendation_product
+    ON cleaned.reorder_recommendation (product_id);
