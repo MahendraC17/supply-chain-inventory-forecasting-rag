@@ -1,5 +1,5 @@
 from sqlalchemy import text
-from src.database import create_database_engine
+from db.database import create_database_engine
 
 
 def standardize_data_types(connection):
