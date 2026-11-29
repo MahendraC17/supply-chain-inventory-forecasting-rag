@@ -2,7 +2,7 @@
 from decimal import Decimal
 from datetime import date, datetime
 
-from sqlalchemy import text
+from sqlalchemy import bindparam, text
 
 
 def serialize_value(value):
@@ -30,8 +30,58 @@ def serialize_rows(rows):
 
 
 
-def get_forecast_data(engine):
-    """Retrieve the latest persisted forecast batch."""
+def get_product_scope(engine, query):
+    """Resolve product IDs from an explicit SKU or a mentioned category."""
+
+    import re
+
+    product_ids = sorted(set(re.findall(r"\bP\d+\b", query.upper())))
+    if product_ids:
+        return product_ids
+
+    category_query = text("""
+        SELECT DISTINCT category
+        FROM cleaned.products
+        WHERE category IS NOT NULL
+    """)
+
+    with engine.connect() as connection:
+        categories = [row[0] for row in connection.execute(category_query).all()]
+
+    query_lower = query.casefold()
+    matched_categories = [
+        category for category in categories
+        if category and category.casefold() in query_lower
+    ]
+
+    if not matched_categories:
+        return None
+
+    product_query = text("""
+        SELECT product_id
+        FROM cleaned.products
+        WHERE category IN :categories
+        ORDER BY product_id
+    """).bindparams(bindparam('categories', expanding=True))
+
+    with engine.connect() as connection:
+        rows = connection.execute(
+            product_query,
+            {"categories": matched_categories},
+        ).all()
+
+    return [row[0] for row in rows]
+
+
+def get_forecast_data(engine, product_ids=None):
+    """Retrieve the latest persisted forecast batch for the requested products."""
+
+    product_filter = ""
+    parameters = {}
+
+    if product_ids is not None:
+        product_filter = "AND f.product_id IN :product_ids"
+        parameters["product_ids"] = product_ids
 
     query = text("""
         WITH latest_batch AS (
@@ -63,18 +113,30 @@ def get_forecast_data(engine):
             SELECT week_start
             FROM forecast_weeks
         )
+        {product_filter}
         ORDER BY f.week_start, f.product_id
-    """)
+    """.format(product_filter=product_filter))
+    if product_ids is not None:
+        query = query.bindparams(bindparam("product_ids", expanding=True))
 
     with engine.connect() as connection:
-        rows = connection.execute(query).mappings().all()
+        rows = connection.execute(
+            query,
+            parameters,
+        ).mappings().all()
 
     return serialize_rows(rows)
 
 
+def get_latest_inventory(engine, product_ids=None):
+    """Retrieve latest inventory records for the requested products."""
 
-def get_latest_inventory(engine):
-    """Retrieve inventory records from the latest available snapshot."""
+    product_filter = ""
+    parameters = {}
+
+    if product_ids is not None:
+        product_filter = "AND i.product_id IN :product_ids"
+        parameters["product_ids"] = product_ids
 
     query = text("""
         SELECT
@@ -99,17 +161,30 @@ def get_latest_inventory(engine):
             SELECT MAX(snapshot_date)
             FROM cleaned.inventory
         )
+        {product_filter}
         ORDER BY i.product_id, i.warehouse_id
-    """)
+    """.format(product_filter=product_filter))
+    if product_ids is not None:
+        query = query.bindparams(bindparam("product_ids", expanding=True))
 
     with engine.connect() as connection:
-        rows = connection.execute(query).mappings().all()
+        rows = connection.execute(
+            query,
+            parameters,
+        ).mappings().all()
 
     return serialize_rows(rows)
 
 
-def get_latest_recommendations(engine):
-    """Retrieve replenishment recommendations from the latest snapshot."""
+def get_latest_recommendations(engine, product_ids=None):
+    """Retrieve latest replenishment recommendations for requested products."""
+
+    product_filter = ""
+    parameters = {}
+
+    if product_ids is not None:
+        product_filter = "AND r.product_id IN :product_ids"
+        parameters["product_ids"] = product_ids
 
     query = text("""
         SELECT
@@ -137,13 +212,30 @@ def get_latest_recommendations(engine):
             SELECT MAX(snapshot_date)
             FROM cleaned.reorder_recommendation
         )
+        {product_filter}
         ORDER BY r.product_id, r.warehouse_id
-    """)
+    """.format(product_filter=product_filter))
+    if product_ids is not None:
+        query = query.bindparams(bindparam("product_ids", expanding=True))
 
     with engine.connect() as connection:
-        rows = connection.execute(query).mappings().all()
+        rows = connection.execute(
+            query,
+            parameters,
+        ).mappings().all()
 
     return serialize_rows(rows)
+
+
+def query_requires_inventory(query):
+    """Identify queries that need current stock or replenishment evidence."""
+
+    inventory_terms = (
+        "inventory", "stock", "stockout", "replenish", "reorder",
+        "safety stock", "on-hand", "on hand", "available units",
+    )
+    query_lower = query.casefold()
+    return any(term in query_lower for term in inventory_terms)
 
 
 def forecasting_pipeline(query, engine):
@@ -171,9 +263,15 @@ def forecasting_pipeline(query, engine):
         }
 
     try:
-        forecast_records = get_forecast_data(engine)
-        inventory_records = get_latest_inventory(engine)
-        recommendation_records = get_latest_recommendations(engine)
+        product_ids = get_product_scope(engine, query)
+        forecast_records = get_forecast_data(engine, product_ids)
+
+        if query_requires_inventory(query):
+            inventory_records = get_latest_inventory(engine, product_ids)
+            recommendation_records = get_latest_recommendations(engine, product_ids)
+        else:
+            inventory_records = []
+            recommendation_records = []
 
         if not forecast_records:
             return {

@@ -10,7 +10,7 @@ OPENAI_MODEL = os.getenv("OPENAI_MODEL")
 client = OpenAI()
 
 
-def generate_answer(system_prompt, user_prompt, max_tokens=2000):
+def generate_answer(system_prompt, user_prompt, max_tokens=4000):
     response = client.chat.completions.create(
         model=OPENAI_MODEL,
         messages=[
