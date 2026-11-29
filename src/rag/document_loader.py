@@ -29,66 +29,42 @@ def extract_policy_metadata(content):
         "applicability_rule": None
     }
 
-    title_match = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
+    title = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
 
-    if title_match:
+    if title:
         metadata["policy_name"] = re.sub(
             r"^NorthStar Home & Living\s*[—–-]\s*",
             "",
-            title_match.group(1).strip()
+            title.group(1).strip()
         )
 
-    version_match = re.search(
-        r"\*\*Version:\*\*\s*([^|\n]+)",
-        content,
-        re.IGNORECASE
-    )
-
-    if version_match:
-        metadata["policy_version"] = version_match.group(1).strip()
-
-    effective_match = re.search(
-        r"\*\*Effective(?: date)?:\*\*\s*([^|\n]+)",
-        content,
-        re.IGNORECASE
-    )
-
-    if effective_match:
-        metadata["effective_date"] = parse_date(
-            effective_match.group(1)
-        )
-
-    supersedes_match = re.search(
-        r"\*\*Supersedes:\*\*\s*([^|\n]+)",
-        content,
-        re.IGNORECASE
-    )
-
-    if supersedes_match:
-        metadata["supersedes"] = supersedes_match.group(1).strip()
-
-    status_match = re.search(
-        r"\*\*Status:\*\*\s*([^|\n]+)",
-        content,
-        re.IGNORECASE
-    )
-
-    if status_match:
-        status = status_match.group(1).strip()
-        metadata["status"] = (
-            "superseded" if "superseded" in status.lower() else status
-        )
-    elif re.search(r"\*\*Supersedes:\*\*", content, re.IGNORECASE):
-        metadata["status"] = "unspecified"
-
-    scope_match = re.search(
+    version = re.search(r"\*\*Version:\*\*\s*([^|\n]+)", content, re.IGNORECASE)
+    effective = re.search(r"\*\*Effective(?: date)?:\*\*\s*([^|\n]+)", content, re.IGNORECASE)
+    supersedes = re.search(r"\*\*Supersedes:\*\*\s*([^|\n]+)", content, re.IGNORECASE)
+    status = re.search(r"\*\*Status:\*\*\s*([^|\n]+)", content, re.IGNORECASE)
+    scope = re.search(
         r"^##\s*1\.\s*Scope\s*\n(.*?)(?=^##\s|\Z)",
         content,
         re.MULTILINE | re.DOTALL | re.IGNORECASE
     )
 
-    if scope_match:
-        metadata["applicability_rule"] = scope_match.group(1).strip()
+    if version:
+        metadata["policy_version"] = version.group(1).strip()
+
+    if effective:
+        metadata["effective_date"] = parse_date(effective.group(1))
+
+    if supersedes:
+        metadata["supersedes"] = supersedes.group(1).strip()
+
+    if status:
+        value = status.group(1).strip()
+        metadata["status"] = (
+            "superseded" if "superseded" in value.lower() else value
+        )
+
+    if scope:
+        metadata["applicability_rule"] = scope.group(1).strip()
 
     return metadata
 
@@ -110,20 +86,17 @@ def load_documents():
             "document_name": file_path.stem,
             "document_type": document_type,
             "file_path": str(file_path),
-            "content": content
+            "content": content,
+            "policy_name": None,
+            "policy_version": None,
+            "effective_date": None,
+            "supersedes": None,
+            "status": None,
+            "applicability_rule": None
         }
 
         if document_type == "policy":
             document.update(extract_policy_metadata(content))
-        else:
-            document.update({
-                "policy_name": None,
-                "policy_version": None,
-                "effective_date": None,
-                "supersedes": None,
-                "status": None,
-                "applicability_rule": None
-            })
 
         documents.append(document)
 

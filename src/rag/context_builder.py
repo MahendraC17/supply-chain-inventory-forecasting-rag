@@ -1,67 +1,44 @@
 
 def build_context(retrieved_chunks):
-    if not retrieved_chunks:
-        return {
-            "context": "",
-            "sources": [],
-            "chunk_count": 0
-        }
-
     context_parts = []
     sources = []
 
-    for index, chunk in enumerate(retrieved_chunks, start=1):
-        document_name = chunk.get("document_name", "Unknown document")
-        section = chunk.get("section", "Unknown section")
-        document_type = chunk.get("document_type", "Unknown")
-        content = chunk.get("content", "").strip()
+    for chunk in retrieved_chunks:
+        content = chunk["content"].strip()
 
         if not content:
             continue
 
+        source_id = len(sources) + 1
+
         source = {
-            "source_id": index,
-            "document_name": document_name,
-            "section": section,
-            "document_type": document_type,
+            "source_id": source_id,
+            "document_name": chunk["document_name"],
+            "section": chunk["section"],
+            "document_type": chunk["document_type"],
             "policy_name": chunk.get("policy_name"),
             "policy_version": chunk.get("policy_version"),
             "effective_date": chunk.get("effective_date"),
+            "supersedes": chunk.get("supersedes"),
             "status": chunk.get("status"),
-            "chunk_id": chunk.get("chunk_id")
+            "applicability_rule": chunk.get("applicability_rule"),
+            "chunk_id": chunk["chunk_id"]
         }
 
         source_label = (
-            f"[Source {index}]\n"
-            f"Document: {document_name}\n"
-            f"Section: {section}\n"
-            f"Document type: {document_type}"
+            f"[Source {source_id}]\n"
+            f"Document: {source['document_name']}\n"
+            f"Section: {source['section']}\n"
+            f"Document type: {source['document_type']}\n"
+            f"Policy version: {source['policy_version']}\n"
+            f"Effective date: {source['effective_date']}\n"
+            f"Status: {source['status']}\n"
+            f"Supersedes: {source['supersedes']}\n"
+            f"Applicability: {source['applicability_rule']}\n"
+            f"Content:\n{content}"
         )
 
-        if source["policy_name"]:
-            source_label += (
-                f"\nPolicy: {source['policy_name']}"
-            )
-
-        if source["policy_version"]:
-            source_label += (
-                f"\nPolicy version: {source['policy_version']}"
-            )
-
-        if source["effective_date"]:
-            source_label += (
-                f"\nEffective date: {source['effective_date']}"
-            )
-
-        if source["status"]:
-            source_label += (
-                f"\nStatus: {source['status']}"
-            )
-
-        context_parts.append(
-            f"{source_label}\nContent:\n{content}"
-        )
-
+        context_parts.append(source_label)
         sources.append(source)
 
     return {

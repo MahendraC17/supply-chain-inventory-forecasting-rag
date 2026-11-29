@@ -7,11 +7,7 @@ import faiss
 import numpy as np
 from dotenv import load_dotenv
 
-from src.rag.embeddings import (
-    embed_documents,
-    embed_query,
-    get_embedding_dimension
-)
+from src.rag.embeddings import embed_documents, embed_query
 
 load_dotenv()
 
@@ -24,15 +20,12 @@ METADATA_PATH = VECTOR_INDEX_DIR / "chunks.json"
 
 
 def build_vector_store(chunks):
-    if not chunks:
-        raise ValueError("No chunks provided")
-
     texts = [chunk["content"] for chunk in chunks]
 
     embeddings = embed_documents(texts)
     embeddings = np.asarray(embeddings, dtype=np.float32)
 
-    index = faiss.IndexFlatIP(get_embedding_dimension())
+    index = faiss.IndexFlatIP(embeddings.shape[1])
     index.add(embeddings)
 
     VECTOR_INDEX_DIR.mkdir(parents=True, exist_ok=True)
@@ -46,16 +39,10 @@ def build_vector_store(chunks):
 
 
 def load_vector_store():
-    if not INDEX_PATH.exists() or not METADATA_PATH.exists():
-        raise FileNotFoundError("Vector store has not been built")
-
     index = faiss.read_index(str(INDEX_PATH))
 
     with open(METADATA_PATH, "r", encoding="utf-8") as file:
         chunks = json.load(file)
-
-    if index.ntotal != len(chunks):
-        raise ValueError("FAISS index and chunk metadata are inconsistent")
 
     return index, chunks
 
