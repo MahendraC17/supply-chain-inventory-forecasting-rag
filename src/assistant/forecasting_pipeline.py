@@ -29,8 +29,9 @@ def serialize_rows(rows):
     ]
 
 
+
 def get_forecast_data(engine):
-    """Retrieve the latest eight weeks of persisted demand forecasts."""
+    """Retrieve the latest persisted forecast batch."""
 
     query = text("""
         WITH latest_batch AS (
@@ -42,7 +43,6 @@ def get_forecast_data(engine):
             FROM cleaned.forecast_output AS f
             JOIN latest_batch AS lb
                 ON f.generated_at = lb.generated_at
-            WHERE f.week_start >= CURRENT_DATE
             ORDER BY f.week_start
             LIMIT 8
         )
@@ -70,6 +70,7 @@ def get_forecast_data(engine):
         rows = connection.execute(query).mappings().all()
 
     return serialize_rows(rows)
+
 
 
 def get_latest_inventory(engine):

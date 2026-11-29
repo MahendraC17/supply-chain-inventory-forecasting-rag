@@ -353,6 +353,16 @@ def main_pipeline(query, engine, rag_components=None):
                     sources=result.get("sources", [])
                 )
 
+            if result.get("status") == "empty":
+                return {
+                    "status": "empty",
+                    "route": route,
+                    "answer": "No forecast records are available for the requested analysis.",
+                    "data": result.get("data"),
+                    "sources": result.get("sources", []),
+                    "routing_reason": reason
+                }
+
             current_stage = "forecast_answer_generation"
 
             answer_result = generate_combined_answer(
