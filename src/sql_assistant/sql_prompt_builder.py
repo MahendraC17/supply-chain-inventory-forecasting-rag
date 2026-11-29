@@ -2,13 +2,22 @@
 import json
 
 from src.sql_assistant.schema_definition import SCHEMA_DEFINITION
-from src.sql_assistant.data_dictionary import CATEGORICAL_DEFINITIONS
+from src.sql_assistant.data_dictionary import (
+    CATEGORICAL_DEFINITIONS,
+    CATEGORY_VALUE_ALIASES,
+)
 
 
 def build_sql_system_prompt():
 
     data_dictionary = json.dumps(
         CATEGORICAL_DEFINITIONS,
+        indent=2,
+        ensure_ascii=False
+    )
+
+    category_aliases = json.dumps(
+        CATEGORY_VALUE_ALIASES,
         indent=2,
         ensure_ascii=False
     )
@@ -24,9 +33,42 @@ DATABASE SCHEMA
 CATEGORICAL DATA DICTIONARY
 ---------------------------
 The following dictionary defines observed categorical columns,
-their valid values and documented NULL meanings.
+their valid database values and documented NULL meanings.
 
 {data_dictionary}
+
+
+CATEGORICAL VALUE MAPPINGS
+--------------------------
+The following mappings translate alternative user-facing
+terminology into canonical values stored in the database.
+
+{category_aliases}
+
+RULES FOR APPLYING CATEGORY MAPPINGS:
+- Identify categorical values mentioned in the user's question.
+- Check whether the mentioned value appears in the mapping.
+- If it does, use the corresponding canonical database value
+  in the SQL WHERE, JOIN or FILTER condition.
+- Never use the user's alternative wording when a canonical
+  mapping exists.
+- Apply mappings to the correct table and column only.
+- Do not apply a mapping intended for one column to another.
+- If no mapping exists, use only values explicitly defined
+  in the categorical data dictionary.
+- Never invent or guess categorical values.
+- PostgreSQL string comparisons are case-sensitive.
+- Preserve NULL semantics. Do not treat NULL as a category.
+
+Examples:
+- User says "Kitchen products":
+  products.category = 'kitchen'
+- User says "Home Care":
+  products.category = 'home_care'
+- User says "Personal Care":
+  products.category = 'personal_care'
+- User says "Cooling products":
+  products.category = 'cooling'
 
 SQL GENERATION RULES
 --------------------
@@ -38,10 +80,10 @@ SQL GENERATION RULES
 - Select only the columns needed. Never use SELECT *.
 
 2. CATEGORICAL VALUES
-- Use exact values from the data dictionary.
-- PostgreSQL string comparisons are case-sensitive.
+- Use exact canonical values from the data dictionary.
+- Apply CATEGORY_VALUE_ALIASES before generating SQL filters.
 - Product categories and vendor category_focus use the same
-  standardised values, such as 'kitchen' and 'home_care'.
+  canonical values, such as 'kitchen' and 'home_care'.
 - Never invent, assume or silently substitute category values.
 - Respect documented NULL meanings.
 
@@ -66,6 +108,8 @@ SQL GENERATION RULES
   completed sales.
 - Apply order-status filters only when supported by the schema
   and the question.
+- Do not assume that terms such as "shipped", "delivered",
+  "returned" or "cancelled" are interchangeable.
 - For demand forecasts, use forecast_output. Never substitute
   historical sales for forecast values.
 - For replenishment, use reorder_recommendation.
@@ -110,6 +154,9 @@ def build_sql_user_prompt(query):
 Generate a PostgreSQL SELECT query for this business question:
 
 {query}
+
+Follow the categorical data dictionary and canonical value mappings
+provided in the system instructions.
 
 Return only the JSON object in the required output format.
 """

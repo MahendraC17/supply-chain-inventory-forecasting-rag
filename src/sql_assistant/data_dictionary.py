@@ -2,9 +2,12 @@
 """
 NorthStar categorical data dictionary.
 
-Defines observed categorical columns, their values, and meanings.
-Used by the SQL assistant to generate queries with correct
-categorical values and NULL handling.
+Defines:
+1. Canonical categorical values stored in the database.
+2. Alternative user-facing labels mapped to canonical values.
+3. Cross-column category alignment.
+
+Canonical values must be used when generating SQL.
 """
 
 CATEGORICAL_DEFINITIONS = {
@@ -40,7 +43,7 @@ CATEGORICAL_DEFINITIONS = {
 
     "products": {
         "category": {
-            "description": "Product category. Values use lowercase snake_case.",
+            "description": "Product category. Canonical values are lowercase.",
             "values": {
                 "cooling": "Cooling products",
                 "heating": "Heating products",
@@ -81,7 +84,7 @@ CATEGORICAL_DEFINITIONS = {
 
     "sales": {
         "order_status": {
-            "description": "Current recorded status of a sales order line.",
+            "description": "Recorded status of a sales order line.",
             "values": {
                 "Delivered": "Delivered order line",
                 "Returned": "Returned order line",
@@ -99,13 +102,19 @@ CATEGORICAL_DEFINITIONS = {
                 "Wrong item shipped": "Incorrect item was shipped",
                 "Late delivery": "Delivery was late"
             },
-            "null_meaning": "No return reason recorded. Do not interpret NULL as a return reason."
+            "null_meaning": (
+                "No return reason recorded. "
+                "Do not interpret NULL as a return reason."
+            )
         }
     },
 
     "vendors": {
         "category_focus": {
-            "description": "Product category that the vendor focuses on. Values use lowercase snake_case, matching products.category.",
+            "description": (
+                "Product category that the vendor focuses on. "
+                "Canonical values are lowercase and align with products.category."
+            ),
             "values": {
                 "cooling": "Cooling products",
                 "heating": "Heating products",
@@ -127,7 +136,10 @@ CATEGORICAL_DEFINITIONS = {
 
     "reorder_recommendation": {
         "reason_code": {
-            "description": "System-generated reason code associated with a replenishment recommendation.",
+            "description": (
+                "System-generated reason code associated with "
+                "a replenishment recommendation."
+            ),
             "values": {
                 "capacity_hold": "Recommendation held due to a capacity-related constraint.",
                 "critical_stock": "Critical stock condition.",
@@ -136,7 +148,11 @@ CATEGORICAL_DEFINITIONS = {
                 "overstock_hold": "Recommendation held due to an overstock condition.",
                 "replenish": "Replenishment recommended."
             },
-            "note": "Descriptions are interpretations of observed labels. Confirm against recommendation-generation logic before treating them as authoritative business rules."
+            "note": (
+                "Descriptions are interpretations of observed labels. "
+                "Confirm against recommendation-generation logic before "
+                "treating them as authoritative business rules."
+            )
         }
     },
 
@@ -147,7 +163,68 @@ CATEGORICAL_DEFINITIONS = {
                 "Republic Day Sale": "Republic Day promotional event",
                 "Winter Clearance": "Winter clearance promotional event"
             },
-            "null_meaning": "No event label is recorded. Do not assume NULL means a confirmed absence of promotion without validating the source logic."
+            "null_meaning": (
+                "No event label is recorded. Do not assume NULL means "
+                "a confirmed absence of promotion without validating "
+                "the source logic."
+            )
         }
     }
+}
+
+
+# Alternative user-facing labels mapped to canonical database values.
+# SQL generation must use the mapped value, not the user's wording.
+
+CATEGORY_VALUE_ALIASES = {
+
+    "products.category": {
+        "cooling": "cooling",
+        "cooling products": "cooling",
+        "heating": "heating",
+        "heating products": "heating",
+        "home care": "home_care",
+        "homecare": "home_care",
+        "home_care": "home_care",
+        "home care products": "home_care",
+        "kitchen": "kitchen",
+        "kitchen products": "kitchen",
+        "personal care": "personal_care",
+        "personalcare": "personal_care",
+        "personal_care": "personal_care",
+        "personal care products": "personal_care",
+        "water": "water",
+        "water products": "water"
+    },
+
+    "vendors.category_focus": {
+        "cooling": "cooling",
+        "cooling products": "cooling",
+        "heating": "heating",
+        "heating products": "heating",
+        "home care": "home_care",
+        "homecare": "home_care",
+        "home_care": "home_care",
+        "home care products": "home_care",
+        "kitchen": "kitchen",
+        "kitchen products": "kitchen",
+        "personal care": "personal_care",
+        "personalcare": "personal_care",
+        "personal_care": "personal_care",
+        "personal care products": "personal_care",
+        "water": "water",
+        "water products": "water"
+    }
+}
+
+
+# Both columns should use the same canonical category vocabulary.
+
+CATEGORY_ALIGNMENT = {
+    "cooling": "cooling",
+    "heating": "heating",
+    "home_care": "home_care",
+    "kitchen": "kitchen",
+    "personal_care": "personal_care",
+    "water": "water"
 }
