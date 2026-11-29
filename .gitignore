@@ -10,4 +10,3 @@ sql/database_schema.sql
 cleaned_schema.csv
 data/evaluation/retrieval_test_cases.json
 data/evaluation/retrieval_results.json
-data/vector_store/chunks.json

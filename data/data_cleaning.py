@@ -405,6 +405,33 @@ def main():
     print(f"Rows normalised: {category_rows_normalised}")
 
     # --------------------------------------------------
+    # Normalising vendor categories
+    # --------------------------------------------------
+
+    original_category_focus = vendors["category_focus"].copy()
+
+    category_values_before = original_category_focus.nunique()
+
+    vendors["category_focus"] = (
+        vendors["category_focus"]
+        .str.strip()
+        .str.lower()
+        .str.replace(r"\s+", "_", regex=True)
+    )
+
+    category_values_after = vendors["category_focus"].nunique()
+
+    category_rows_normalised = (
+        original_category_focus.notna() &
+        original_category_focus.ne(vendors["category_focus"])
+    ).sum()
+
+    print("\nVendor category normalisation completed.")
+    print(f"Categories before: {category_values_before}")
+    print(f"Categories after: {category_values_after}")
+    print(f"Rows normalised: {category_rows_normalised}")
+
+    # --------------------------------------------------
     # Post-cleaning validation
     # --------------------------------------------------
 
