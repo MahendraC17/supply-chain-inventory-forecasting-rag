@@ -7,9 +7,8 @@ from src.sql_assistant.sql_prompt_builder import (
 from src.rag.llm_client import generate_answer
 
 
-def sql_generator(query):
-    """Generate a PostgreSQL query from a natural-language question."""
-
+def sql_generator(query, resolved_products=None):
+    """Generate a read-only PostgreSQL query from a business question."""
     if not isinstance(query, str) or not query.strip():
         return {
             "status": "error",
@@ -21,8 +20,13 @@ def sql_generator(query):
             "finish_reason": None,
         }
 
+    resolved_products = resolved_products or []
+
     system_prompt = build_sql_system_prompt()
-    user_prompt = build_sql_user_prompt(query)
+    user_prompt = build_sql_user_prompt(
+        query=query.strip(),
+        resolved_products=resolved_products,
+    )
 
     try:
         llm_response = generate_answer(
@@ -33,7 +37,9 @@ def sql_generator(query):
         return {
             "status": "error",
             "sql": None,
-            "explanation": f"LLM generation failed: {type(exc).__name__}: {exc}",
+            "explanation": (
+                f"LLM generation failed: {type(exc).__name__}: {exc}"
+            ),
             "model": None,
             "usage": None,
             "raw_response": None,
@@ -83,10 +89,9 @@ def sql_generator(query):
             "status": "error",
             "sql": None,
             "explanation": (
-                "LLM returned an invalid JSON response. "
-                f"JSON parsing error: {exc.msg} at line {exc.lineno}, "
-                f"column {exc.colno}. "
-                f"Finish reason: {finish_reason!r}."
+                "LLM returned invalid JSON. "
+                f"Parsing error: {exc.msg} at line {exc.lineno}, "
+                f"column {exc.colno}. Finish reason: {finish_reason!r}."
             ),
             "model": model,
             "usage": usage,
@@ -123,7 +128,7 @@ def sql_generator(query):
     return {
         "status": "error",
         "sql": None,
-        "explanation": explanation or "Unable to generate SQL for this question.",
+        "explanation": explanation or "Unable to generate SQL.",
         "model": model,
         "usage": usage,
         "raw_response": raw_answer,
