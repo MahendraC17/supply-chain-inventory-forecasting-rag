@@ -1,4 +1,4 @@
-
+REM REDUNDANT: run.py already starts Docker
 @echo off
 setlocal
 
