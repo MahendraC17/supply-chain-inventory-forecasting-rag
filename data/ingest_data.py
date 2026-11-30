@@ -83,6 +83,8 @@ def main():
 
             connection.exec_driver_sql("""
                 TRUNCATE TABLE
+                    cleaned.reorder_recommendation,
+                    cleaned.forecast_output,
                     cleaned.sales,
                     cleaned.inventory,
                     cleaned.products,

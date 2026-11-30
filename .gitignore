@@ -10,3 +10,4 @@ sql/database_schema.sql
 cleaned_schema.csv
 data/evaluation/retrieval_test_cases.json
 data/evaluation/retrieval_results.json
+project_structure.txt
